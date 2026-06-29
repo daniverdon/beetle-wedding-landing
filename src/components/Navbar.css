@@ -1,0 +1,57 @@
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 18px 5vw;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: background .4s, box-shadow .4s;
+}
+.nav.scrolled {
+  background: rgba(20, 20, 20, .92);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 2px 30px rgba(0, 0, 0, .3);
+}
+.nav-logo {
+  font-family: 'Cormorant Garant', serif;
+  font-size: 1.4rem; font-weight: 700; letter-spacing: 1px;
+  color: var(--white); text-decoration: none;
+  display: flex; align-items: center; gap: 10px;
+}
+.nav-logo span {
+  font-size: .65rem; font-family: 'Inter', sans-serif;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold-light); display: block; font-weight: 300;
+}
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a {
+  color: rgba(255, 255, 255, .8); text-decoration: none;
+  font-size: .8rem; letter-spacing: 1.5px; text-transform: uppercase;
+  transition: color .3s;
+}
+.nav-links a:hover { color: var(--gold-light); }
+.nav-cta {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  padding: 9px 22px; border-radius: 2px;
+  text-decoration: none; font-size: .75rem;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  transition: all .3s;
+}
+.nav-cta:hover { background: var(--gold); color: var(--dark); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+.hamburger span { width: 24px; height: 1.5px; background: white; display: block; transition: .3s; }
+
+.mobile-menu {
+  display: none;
+  position: fixed; inset: 0; background: rgba(14, 14, 14, .98);
+  z-index: 99; flex-direction: column; justify-content: center; align-items: center; gap: 36px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  color: var(--white); text-decoration: none;
+  font-family: 'Cormorant Garant', serif; font-size: 2rem; font-weight: 600;
+}
+
+@media(max-width: 900px) {
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+}
